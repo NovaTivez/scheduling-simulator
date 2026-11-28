@@ -1,6 +1,6 @@
 # Integration and correctness test log
 
-Date: November 28, 2026 (Asia/Manila). Windows, JDK 23.0.2, compiled for Java 17; no external libraries.
+Date: November 29, 2026 (Asia/Manila). Windows, JDK 23.0.2, compiled for Java 17; no external libraries.
 
 No facilitator datasets/answer keys were provided. Expected results below are independently traced demonstration cases. The tests do not certify unseen facilitator cases.
 
@@ -66,10 +66,14 @@ Expected C-LOOK Up path (199→0 is the counted return jump):
 
 GUI captures in `build/test-screenshots/` are reviewed for visible controls/results and usable scrollable regions. The source ZIP is inspected to confirm source, JAR and README are present.
 
-Original scheduling/model regions are SHA-256 checked against main `fdd99be`, normalizing only CRLF/LF. The baseline file is `tests/algorithm-baselines.tsv`.
+Scheduling/model regions are SHA-256 checked against reviewed main 4afdff5, normalizing only CRLF/LF. The previous fdd99be baselines predated owner changes to RR and C-LOOK; all five current regions were verified against HEAD before refreshing the hashes. The baseline file is `tests/algorithm-baselines.tsv`.
 
 ## Limits
 
-- RR large-number overflow is intentionally unchanged at the user's request. Two burst times of 1,500,000,000 exceed its integer range. Huge idle intervals or many quantum slices can also block its UI. Verified workloads use classroom-scale times.
+- RR now uses long times in the existing owner implementation. Values near Long.MAX_VALUE can overflow totals, and huge idle intervals or many quantum slices can block the UI. Verified workloads use classroom-scale times.
 - No actual Java 17 laboratory runtime or unseen facilitator answer keys were available.
 - Documentation.pdf and Presentation.mp4 remain separate deliverables. This log is supporting evidence, not the complete assessment documentation.
+
+## November 29 review
+
+Corrected RR test expectations to use long values and the GUI out-of-range case to exceed Long.MAX_VALUE. Restored the shared 10-process sample, cleared old RR results when loading it, and made RR metrics horizontally scrollable. No scheduling/model region was edited. Re-ran test.ps1 -Ui: 55 CPU checks, 28 disk checks, 77 GUI checks, five preservation checks, and executable JAR launch/exit passed.

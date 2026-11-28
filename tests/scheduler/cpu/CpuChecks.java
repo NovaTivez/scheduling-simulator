@@ -54,8 +54,8 @@ public final class CpuChecks {
         var input = new ArrayList<>(List.of(process(1, 0, 4), process(2, 2, 1)));
         var result = scheduler.schedule(input, 2);
         equal(rrPath(result), "[1:0-2, 2:2-3, 1:3-5]");
-        equal(result.completedProcesses.get(0).completionTime, 5);
-        equal(result.completedProcesses.get(1).completionTime, 3);
+        equal(result.completedProcesses.get(0).completionTime, 5L);
+        equal(result.completedProcesses.get(1).completionTime, 3L);
         near(result.avgWaiting, 0.5); near(result.avgTurnaround, 3); near(result.avgResponse, 0);
         near(result.cpuUtilization, 100); near(result.throughput, 0.4);
         equal(rrPath(scheduler.schedule(input, 2)), rrPath(result));
@@ -67,7 +67,7 @@ public final class CpuChecks {
         for (int i = 10; i >= 1; i--) tenRr.add(process(i, 0, 1));
         var tenResult = scheduler.schedule(tenRr, 1);
         equal(tenResult.completedProcesses.size(), 10);
-        for (var p : tenResult.completedProcesses) equal(p.completionTime, p.pid);
+        for (var p : tenResult.completedProcesses) equal(p.completionTime, (long) p.pid);
         near(tenResult.avgWaiting, 4.5); near(tenResult.avgTurnaround, 5.5); near(tenResult.avgResponse, 4.5);
         near(tenResult.cpuUtilization, 100); near(tenResult.throughput, 1);
         System.out.println("PASS CPU: " + checks + " sequence, metric, tie, capacity and repeat-run checks");

@@ -89,7 +89,7 @@ public final class UiChecks {
                 .map(c -> (JTable)c).findFirst().orElseThrow();
             DefaultTableModel input = (DefaultTableModel)table.getModel();
             check(input.getRowCount() == 10, "CPU sample must contain 10 processes");
-            for (String bad : new String[]{"", "-1", "abc", "2147483648"}) {
+            for (String bad : new String[]{"", "-1", "abc", index == 1 ? "9223372036854775808" : "2147483648"}) {
                 sample.doClick(); reject(run, () -> input.setValueAt(bad, 0, 1));
             }
             sample.doClick(); reject(run, () -> input.setValueAt(0, 0, 2));

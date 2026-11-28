@@ -1,6 +1,6 @@
-# Baseline: main fdd99be; line endings normalized to LF.
-src/scheduler/cpu/RoundRobinSimulator.java	    // DATA MODELS & ALGORITHM LOGIC	    // GRAPHICAL USER INTERFACE (Swing)	c2a65ec1147da6c33239f5a949e30b161de29ef7cf1f3be2db0d2719e36adc61
-src/scheduler/cpu/PriorityScheduling.java	    static List<Slot> schedule	    private static String formatResults	7b88bf813afb839deb31267ad41b36ae8c86be329aa61e1af82a860907212371
-src/scheduler/cpu/PriorityScheduling.java	    static class Job	    private static class GanttChart	c6bdd1670db28bbb75fb3f1e79e4d7ce60853611db4f128040485514b818b3be
+# Baseline: reviewed main 4afdff5 (current algorithms); line endings normalized to LF. Previous fdd99be hashes predated owner changes.
+src/scheduler/cpu/RoundRobinSimulator.java	    // DATA MODELS & ALGORITHM LOGIC	    // GRAPHICAL USER INTERFACE (Swing)	976806ea69225293784e1bde49d3b11c7c638e4696af4c6d5d79497339962094
+src/scheduler/cpu/PriorityScheduling.java	    static List<Slot> schedule	    private static String formatResults	2f956ecd5bbb0eb0d6690dc4cb073416fdaa90450e20f12a54843f3ad91f0b7a
+src/scheduler/cpu/PriorityScheduling.java	    static class Job	    private static class GanttChart	3e1ab6b40539596e7eb10585faa16bce77953fcf103d522ba770ed01ef6342a8
 src/scheduler/disk/SSTF.java	class SSTFScheduler	// SSTFPanel -	aa4966504935520f4910ccd321337bfaa020420e3603fac2967fa3b175b03e61
-src/scheduler/disk/CLook.java	interface DiskScheduler	class PathPanel	531e4eed03fc2fda9f62a18bccc189b23993f3e7d6791e49696ef1968dbfc8e8
+src/scheduler/disk/CLook.java	interface DiskScheduler	class PathPanel	f9c9412719f3ac33a2969915455093c2ab3c7e06c5254bfa9552e0df04f0eaf3

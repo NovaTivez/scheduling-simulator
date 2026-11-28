@@ -1,6 +1,7 @@
 package scheduler.cpu;
 
-// Preemptive Priority Scheduling practice for Hannah P. Muñoz, 3ITE.
+// Preemptive Priority Scheduling - Group 7
+// Hannah P. Muñoz, 3ITE
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -56,6 +57,7 @@ public class PriorityScheduling extends JPanel {
         remove.addActionListener(event -> {
             finishEdit();
             int[] rows = table.getSelectedRows();
+            // Bottom-up removal to keep row indexes valid
             for (int i = rows.length - 1; i >= 0; i--) {
                 input.removeRow(rows[i]);
             }
@@ -88,6 +90,7 @@ public class PriorityScheduling extends JPanel {
         resultPanel.add(new JScrollPane(output), BorderLayout.CENTER);
         add(resultPanel, BorderLayout.CENTER);
 
+        // Clear old results after input changes
         input.addTableModelListener(event -> {
             output.setText("");
             chart.showSlots(List.of());
@@ -95,6 +98,7 @@ public class PriorityScheduling extends JPanel {
     }
 
     private void finishEdit() {
+        // Save the active cell edit
         if (table.isEditing()) {
             table.getCellEditor().stopCellEditing();
         }
@@ -127,6 +131,7 @@ public class PriorityScheduling extends JPanel {
     private void runSimulation() {
         finishEdit();
         try {
+            // Fresh process state for each run
             List<Job> jobs = new ArrayList<>();
             Set<Integer> pids = new HashSet<>();
             for (int row = 0; row < input.getRowCount(); row++) {
@@ -147,10 +152,10 @@ public class PriorityScheduling extends JPanel {
         }
     }
 
-    // The algorithm is independent of the window. Each run starts with fresh jobs.
     static List<Slot> schedule(List<Job> jobs) {
         List<Job> arrivals = new ArrayList<>(jobs);
         arrivals.sort(Comparator.comparingInt(job -> job.arrival));
+        // Queue order: priority, arrival time, then PID
         PriorityQueue<Job> ready = new PriorityQueue<>(
             Comparator.comparingInt((Job job) -> job.priority)
                 .thenComparingInt(job -> job.arrival)
@@ -163,6 +168,7 @@ public class PriorityScheduling extends JPanel {
         long start = 0;
 
         while (next < arrivals.size() || running != null || !ready.isEmpty()) {
+            // Idle gap until the next arrival
             if (running == null && ready.isEmpty() && arrivals.get(next).arrival > time) {
                 long arrival = arrivals.get(next).arrival;
                 slots.add(new Slot("Idle", time, arrival));
@@ -174,7 +180,7 @@ public class PriorityScheduling extends JPanel {
                 next++;
             }
 
-            // Equal priority lets the current process finish its turn.
+            // Preemption for a strictly higher priority
             if (running != null && !ready.isEmpty()
                     && ready.peek().priority < running.priority) {
                 slots.add(new Slot("P" + running.pid, start, time));
@@ -185,12 +191,13 @@ public class PriorityScheduling extends JPanel {
             if (running == null) {
                 running = ready.remove();
                 start = time;
+                // First execution time for response calculation
                 if (running.firstStart == -1) {
                     running.firstStart = time;
                 }
             }
 
-            // Advance to the current job's completion or the next arrival.
+            // Advance to completion or the next arrival
             long end = time + running.remaining;
             if (next < arrivals.size()) {
                 end = Math.min(end, arrivals.get(next).arrival);
@@ -216,7 +223,7 @@ public class PriorityScheduling extends JPanel {
         double totalTurnaround = 0;
         double totalWaiting = 0;
         double totalResponse = 0;
-        // Sort only the displayed results; preserve the scheduling and input order.
+        // Results displayed in PID order
         List<Job> displayJobs = new ArrayList<>(jobs);
         displayJobs.sort(Comparator.comparingInt(job -> job.pid));
         for (Job job : displayJobs) {
@@ -232,6 +239,7 @@ public class PriorityScheduling extends JPanel {
         }
 
         int count = jobs.size();
+        // Total elapsed time, including idle periods
         long totalTime = slots.get(slots.size() - 1).end;
         text.append(String.format(Locale.ROOT,
             "%nAverage turnaround: %.2f%nAverage waiting:    %.2f%nAverage response:   %.2f%n"
@@ -248,7 +256,7 @@ public class PriorityScheduling extends JPanel {
     static class Job {
         final int pid, arrival, burst, priority;
         int remaining;
-        long firstStart = -1;
+        long firstStart = -1; // Not started
         long completion;
 
         Job(int pid, int arrival, int burst, int priority) {
@@ -301,7 +309,7 @@ public class PriorityScheduling extends JPanel {
             int width = Math.max(1, getWidth() - left - 16 - endLabelWidth / 2);
             int lastTickRight = left - 8;
             for (Slot slot : slots) {
-                // Longer time intervals occupy more space on the same scale.
+                // Time-scaled chart positions
                 int x = left + (int) Math.round((double) slot.start / total * width);
                 int end = left + (int) Math.round((double) slot.end / total * width);
                 g.setColor(slot.label.equals("Idle") ? new Color(0xE5E7EB) : new Color(0xBFDBFE));
@@ -315,6 +323,7 @@ public class PriorityScheduling extends JPanel {
                 String tick = Long.toString(slot.start);
                 int tickWidth = g.getFontMetrics().stringWidth(tick);
                 int tickLeft = x - tickWidth / 2;
+                // Spacing between time labels
                 if (tickLeft > lastTickRight
                         && tickLeft + tickWidth + 6 < left + width - endLabelWidth / 2) {
                     g.drawString(tick, tickLeft, 82);
